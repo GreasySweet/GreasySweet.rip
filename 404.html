@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Not found | Greasy Sweet</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090b">
+<style>
+  @font-face { font-family: "Geist"; src: url("/assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url("/assets/fonts/geist-mono.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  * { box-sizing: border-box; }
+  html { background: #09090b; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; color: #f4f4f5;
+         font: 15px/1.65 "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased;
+         background: radial-gradient(600px 400px at 70% 20%, rgba(182,168,251,.12), transparent 70%), #09090b; }
+  main { width: min(560px, 100%); }
+  .term { border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(255,255,255,.025); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,.075); font: 500 12px/1 "Geist Mono", monospace; color: #8b8b95; }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3f3f46; }
+  .bar span { margin-left: 8px; }
+  pre { margin: 0; padding: 18px 18px 20px; font: 500 13px/1.8 "Geist Mono", ui-monospace, monospace; color: #bcbcc5; white-space: pre-wrap; word-break: break-word; }
+  .p { color: #b6a8fb; } .h { color: #f0716b; } .c { color: #8b8b95; }
+  h1 { margin: 28px 0 6px; font-size: 28px; font-weight: 650; letter-spacing: -.02em; }
+  p { margin: 0 0 22px; color: #a1a1aa; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  a.btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none;
+          color: #f4f4f5; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.12); }
+  a.btn:hover { background: rgba(255,255,255,.075); }
+  a.btn.primary { color: #100d1c; border-color: transparent; background: linear-gradient(180deg, #e2dbff, #b6a8fb 85%); }
+  a:focus-visible { outline: 2px solid #b6a8fb; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="term" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>greasy@parrot: ~/recon</span></div>
+<pre><span class="p">$</span> httpx -u this-page -status-code
+<span class="h">[404]</span> nothing lives here
+<span class="c"># checked for an open redirect too. none. good.</span></pre>
+  </div>
+  <h1>Page not found</h1>
+  <p>That link doesn't go anywhere. The portfolio, report and résumé are all one click away.</p>
+  <div class="btns">
+    <a class="btn primary" href="/">Back to the portfolio</a>
+    <a class="btn" href="/assets/Redacted_Pentest_Report.pdf">Read my pentest report</a>
+    <a class="btn" href="/assets/Resume.pdf">Résumé</a>
+  </div>
+</main>
+</body>
+</html>

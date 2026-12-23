@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' https://greasysweet.goatcounter.com; connect-src https://greasysweet.goatcounter.com; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Greasy Sweet | Web Security Researcher &amp; Bug Bounty Hunter</title>
+<meta name="description" content="Web security researcher and bug bounty hunter. 40+ vulnerabilities reported, 9+ bounties paid, a high severity finding on Intigriti, account takeover and access control case studies, full redacted pentest report.">
+<link rel="canonical" href="https://www.greasysweet.rip/">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Greasy Sweet">
+<meta property="og:url" content="https://www.greasysweet.rip/">
+<meta property="og:title" content="Greasy Sweet | Web Security Researcher">
+<meta property="og:description" content="Bug bounty hunter. 40+ vulnerabilities reported, 9+ bounties paid. Read the redacted pentest report.">
+<meta property="og:image" content="https://www.greasysweet.rip/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Greasy Sweet, web security researcher. 40+ vulnerabilities reported, 9+ bounties paid, featured pentest report with 1 high and 5 medium findings.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Greasy Sweet | Web Security Researcher">
+<meta name="twitter:description" content="Bug bounty hunter. 40+ vulnerabilities reported, 9+ bounties paid. Read the redacted pentest report.">
+<meta name="twitter:image" content="https://www.greasysweet.rip/assets/og.jpg">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090b">
+<script src="assets/site.js" defer></script>
+<style>
+  @font-face { font-family: "Geist"; src: url("assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+  :root {
+    --bg: #09090b;
+    --text: #f4f4f5;
+    --soft: #a1a1aa;
+    --muted: #8b8b95;
+    --line: rgba(255,255,255,.075);
+    --line-2: rgba(255,255,255,.12);
+    --line-3: rgba(255,255,255,.2);
+    --surface: rgba(255,255,255,.025);
+    --surface-2: rgba(255,255,255,.045);
+    --accent: #b6a8fb;
+    --accent-2: #e57cc0;
+    --accent-bg: rgba(182,168,251,.09);
+    --high: #f0716b;
+    --med: #f2b45a;
+    --ok: #4ade80;
+    --r: 14px;
+    --frame: 1200px;
+    --pad: 64px;
+    --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; color: var(--text); font: 15px/1.65 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; position: relative; }
+  body::after { content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none; background: url("assets/noise.svg"); opacity: .045; mix-blend-mode: overlay; }
+  ::selection { background: rgba(182,168,251,.32); color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  h1, h2, h3 { margin: 0; line-height: 1.15; }
+  p { margin: 0; }
+  svg.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  code { font: 500 .86em var(--mono); color: #e9e6ff; background: rgba(182,168,251,.1); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+  /* ---------- Frame, gutters, section rules ---------- */
+  .page { overflow-x: clip; }
+  .gutter { display: none; }
+  .frame { max-width: var(--frame); margin: 0 auto; position: relative; border-inline: 1px solid var(--line); }
+  @media (min-width: 1260px) {
+    .gutter { display: block; position: fixed; top: 0; bottom: 0; width: calc((100% - var(--frame)) / 2); z-index: -1; pointer-events: none;
+              background: repeating-linear-gradient(-45deg, rgba(255,255,255,.032) 0 1px, transparent 1px 10px); }
+    .gutter.l { left: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 85%); mask-image: linear-gradient(90deg, transparent, #000 85%); }
+    .gutter.r { right: 0; -webkit-mask-image: linear-gradient(270deg, transparent, #000 85%); mask-image: linear-gradient(270deg, transparent, #000 85%); }
+  }
+  .sec { position: relative; padding: 104px var(--pad); }
+  .sec::before { content: ""; position: absolute; top: -1px; left: -100vw; right: -100vw; height: 1px; background: var(--line); pointer-events: none; }
+  .sec::after, .stats::after { content: ""; position: absolute; top: -6px; left: -6px; right: -6px; height: 11px; pointer-events: none;
+    background:
+      linear-gradient(var(--line-3), var(--line-3)) 5px 0 / 1px 11px no-repeat,
+      linear-gradient(var(--line-3), var(--line-3)) 0 5px / 11px 1px no-repeat,
+      linear-gradient(var(--line-3), var(--line-3)) calc(100% - 5px) 0 / 1px 11px no-repeat,
+      linear-gradient(var(--line-3), var(--line-3)) 100% 5px / 11px 1px no-repeat; }
+
+  .kicker { display: flex; align-items: center; gap: 14px; font: 500 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .kicker b { color: var(--accent); font-weight: 500; }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-2), transparent 80%); }
+  .kicker.center { justify-content: center; }
+  .kicker.center::after { display: none; }
+  .sec-head { margin-bottom: 52px; }
+  .sec-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-top: 26px; }
+  .sec h2 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 650; letter-spacing: -.038em; line-height: 1.06; max-width: 24ch; text-wrap: balance; }
+  .lede { color: var(--soft); font-size: 16.5px; line-height: 1.6; max-width: 62ch; margin-top: 14px; text-wrap: pretty; }
+  #report .lede, #cases .lede { text-wrap: balance; }
+  .mini { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .note { margin-top: 28px; font: 500 12px/1.7 var(--mono); color: var(--muted); }
+
+  /* ---------- Surfaces ---------- */
+  .surface { position: relative; background: linear-gradient(180deg, rgba(255,255,255,.032), rgba(255,255,255,.012)); border: 1px solid var(--line); border-radius: var(--r);
+             box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 1px 2px rgba(0,0,0,.3); transition: border-color .3s, transform .3s var(--ease), background .3s; }
+  .surface:hover { border-color: var(--line-2); }
+  .spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
+                 background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(182,168,251,.075), transparent 60%); }
+  .spot:hover::after { opacity: 1; }
+
+  /* ---------- Buttons, chips, pills ---------- */
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; white-space: nowrap;
+         font: 600 13.5px/1 var(--sans); letter-spacing: -.005em; color: var(--text); background: var(--surface-2); border: 1px solid var(--line-2);
+         box-shadow: inset 0 1px 0 rgba(255,255,255,.05); transition: background .2s, border-color .2s, transform .2s var(--ease), box-shadow .25s, filter .2s; }
+  .btn:hover { background: rgba(255,255,255,.075); border-color: rgba(255,255,255,.2); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn.primary { color: #100d1c; border-color: transparent; background: linear-gradient(180deg, #e2dbff, #b6a8fb 85%);
+                 box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 1px rgba(182,168,251,.45), 0 12px 32px -12px rgba(182,168,251,.7); }
+  .btn.primary:hover { filter: brightness(1.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 1px rgba(182,168,251,.6), 0 16px 40px -12px rgba(182,168,251,.85); }
+  .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--soft); }
+  .btn.ghost:hover { color: var(--text); background: var(--surface-2); }
+  .btn.sm { height: 32px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; }
+  .btn.lg { height: 46px; padding: 0 20px; font-size: 14px; border-radius: 12px; }
+  .btn.icon { width: 46px; padding: 0; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 500; color: #d4d4d8;
+          background: var(--surface); border: 1px solid var(--line); }
+  .chip .i { width: 13px; height: 13px; color: var(--muted); }
+  .pill { font: 500 10.5px/1 var(--mono); letter-spacing: .06em; padding: 5px 8px; border-radius: 6px; display: inline-block; white-space: nowrap; border: 1px solid transparent; }
+  .pill.high { color: var(--high); background: rgba(240,113,107,.1); border-color: rgba(240,113,107,.2); }
+  .pill.med { color: var(--med); background: rgba(242,180,90,.09); border-color: rgba(242,180,90,.18); }
+  .pill.ok { color: var(--ok); background: rgba(74,222,128,.08); border-color: rgba(74,222,128,.18); }
+  .pill.acc { color: var(--accent); background: var(--accent-bg); border-color: rgba(182,168,251,.2); }
+  .pill.dup { color: var(--soft); background: var(--surface-2); border-color: var(--line-2); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-size: 11.5px; font-weight: 500; color: #d4d4d8; background: rgba(255,255,255,.04); border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; }
+
+  /* ---------- Nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 60; height: 60px; background: rgba(9,9,11,.7); -webkit-backdrop-filter: saturate(1.5) blur(16px); backdrop-filter: saturate(1.5) blur(16px); border-bottom: 1px solid var(--line); }
+  .nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+                background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent-2)); }
+  .nav-in { max-width: var(--frame); height: 100%; margin: 0 auto; padding: 0 20px 0 24px; display: flex; align-items: center; gap: 24px; border-inline: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 650; letter-spacing: -.01em; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line-2); object-fit: cover; }
+  .live { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(74,222,128,.14); }
+  /* One list, two layouts: inline here, a popover menu on narrow screens (see Responsive). */
+  .nav-links { position: static; list-style: none; margin: 0 auto; padding: 0; border: 0; display: flex; gap: 2px; overflow: visible; color: inherit; background: none; }
+  .nav-links a { display: block; font-size: 13px; font-weight: 500; color: var(--muted); padding: 7px 12px; border-radius: 8px; transition: color .2s, background .2s; }
+  .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+  .nav-links a[aria-current="true"] { color: var(--text); }
+  .nav-cta { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .nav-links + .nav-cta { margin-left: 0; }
+  .btn.menu-btn { display: none; width: 36px; padding: 0; cursor: pointer; }
+  .menu-only { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding: 96px var(--pad) 0; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,.085) 1px, transparent 1.3px); background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 65% 55% at 25% 10%, #000 15%, transparent 75%); mask-image: radial-gradient(ellipse 65% 55% at 25% 10%, #000 15%, transparent 75%); }
+  .aura { position: absolute; z-index: -1; pointer-events: none; top: -220px; left: -10%; width: 1000px; height: 640px; filter: blur(40px);
+          background: radial-gradient(closest-side at 35% 50%, rgba(182,168,251,.2), transparent), radial-gradient(closest-side at 72% 45%, rgba(229,124,192,.11), transparent);
+          animation: drift 18s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate3d(80px, 40px, 0) scale(1.08); } }
+  .hero-top { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ok);
+            background: rgba(74,222,128,.07); border: 1px solid rgba(74,222,128,.2); }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: ping 2.2s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } }
+  .hero-role i { font-style: normal; }
+  .hero-role { font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .name { margin: 30px 0 0; font-size: clamp(60px, 10.4vw, 136px); font-weight: 750; letter-spacing: -.058em; line-height: .88; white-space: nowrap; }
+  .name .scr { background: linear-gradient(180deg, #ffffff 35%, rgba(255,255,255,.62)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em;
+               padding-right: .08em; margin-right: -.08em; } /* room for the last letter, which the tight letter-spacing pushes past the box */
+  .name .scr + .scr { background: linear-gradient(100deg, #efeaff 5%, var(--accent) 55%, var(--accent-2) 105%); -webkit-background-clip: text; background-clip: text; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 64px; margin-top: 56px; align-items: start; }
+  .tagline { font-size: 27px; font-weight: 600; letter-spacing: -.03em; line-height: 1.22; }
+  .tagline em { font-style: normal; color: var(--accent); }
+  .role { color: var(--soft); font-size: 16.5px; line-height: 1.6; margin: 16px 0 26px; max-width: 44ch; }
+  .hero-copy .btns { margin-top: 30px; }
+  .stats { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 96px calc(var(--pad) * -1) 0; }
+  .stats::before { content: ""; position: absolute; top: -1px; left: -100vw; right: -100vw; height: 1px; background: var(--line); }
+  .stat { padding: 34px 32px 38px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: var(--pad); }
+  .stat b { display: block; font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums;
+            background: linear-gradient(180deg, #fff 40%, #6f6e7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { display: block; margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+
+  /* Terminal */
+  .term { background: #0a0a0d; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; cursor: text; font: 500 12.5px/1.85 var(--mono);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 50px 100px -40px rgba(0,0,0,.9), 0 0 0 6px rgba(255,255,255,.018), 0 0 120px -40px rgba(182,168,251,.35); }
+  .term .bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); }
+  .term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3a42; }
+  .term .bar i:nth-child(1) { background: #ff5f57; } .term .bar i:nth-child(2) { background: #febc2e; } .term .bar i:nth-child(3) { background: #28c840; }
+  .term .bar span { margin: 0 auto; color: var(--muted); font-size: 11.5px; transform: translateX(-20px); }
+  .term .body { padding: 16px 18px; height: 340px; overflow-y: auto; color: #d4d4dc; scrollbar-width: thin; scrollbar-color: #2d2c34 transparent; }
+  .ln { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ln .ps { color: var(--ok); margin-right: 8px; }
+  .input-ln { display: flex; }
+  .ln.c, .ln .c { color: var(--muted); }
+  .ln.res { padding-left: 2px; }
+  .ln .hl { color: var(--accent); }
+  .ln.dance { white-space: pre; overflow: hidden; }
+  .ln.floor { height: 0; max-width: 42ch; border-top: 1px dashed rgba(182,168,251,.4); margin: 4px 0 10px; }
+  .tag { display: inline-block; min-width: 8ch; margin-right: 8px; }
+  .tag.h { color: var(--high); } .tag.m { color: var(--med); } .tag.g { color: var(--ok); }
+  .tlink { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(182,168,251,.4); }
+  .input-ln input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; padding: 0; color: #fff; font: inherit; caret-color: var(--accent); }
+  @media (pointer: coarse) { .input-ln input { font-size: 16px; line-height: 1.3; } } /* under 16px, iOS zooms the page on focus */
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; font: 500 11.5px/1 var(--mono); color: var(--muted); }
+  .try button { font: inherit; color: var(--soft); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+  .try button:hover { color: var(--accent); background: var(--accent-bg); border-color: rgba(182,168,251,.3); }
+  .no-js .try { display: none; }
+
+  /* ---------- Report ---------- */
+  .report-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .body-lg { color: var(--soft); font-size: 16px; line-height: 1.7; margin-bottom: 26px; }
+  .body-lg b { color: var(--text); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 28px; }
+  th { text-align: left; font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 12px 12px; border-bottom: 1px solid var(--line-2); }
+  td { padding: 13px 12px; border-bottom: 1px solid var(--line); color: #d4d4d8; transition: background .2s; }
+  tbody tr:not(.top):hover { background: rgba(255,255,255,.02); }
+  tr.top { background: linear-gradient(90deg, rgba(240,113,107,.09), transparent 75%); }
+  tr.top td { color: var(--text); }
+  tr.top td:first-child { box-shadow: inset 2px 0 0 var(--high); }
+  td.id { font-family: var(--mono); font-size: 12.5px; color: var(--accent); width: 64px; white-space: nowrap; }
+  .cvss { font-family: var(--mono); width: 60px; text-align: right; color: var(--soft); }
+  td.sev, th.sev { width: 96px; text-align: right; }
+  .pages { position: relative; min-height: 480px; }
+  .pages a:not(.badge) { position: absolute; display: block; width: 62%; border-radius: 8px; overflow: hidden; border: 1px solid var(--line-2);
+             box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.4); transition: transform .5s var(--ease); }
+  .pages img { display: block; width: 100%; height: auto; }
+  .pages .p1 { left: 0; top: 34px; transform: rotate(-5deg); z-index: 2; }
+  .pages .p2 { right: 0; top: 0; transform: rotate(4deg); }
+  .pages:hover .p1 { transform: rotate(-8deg) translate(-16px, 6px); }
+  .pages:hover .p2 { transform: rotate(7deg) translate(16px, -6px); }
+  .pages .badge { position: absolute; z-index: 3; left: 50%; bottom: -8px; transform: translateX(-50%); white-space: nowrap; font: 500 11px/1 var(--mono); color: var(--soft);
+                  background: rgba(14,14,18,.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line-2); padding: 9px 14px; border-radius: 999px;
+                  transition: color .2s, border-color .2s; }
+  .pages .badge:hover { color: var(--text); border-color: var(--line-3); }
+
+  /* ---------- Chain ---------- */
+  .lane + .lane { margin-top: 44px; }
+  .lane-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .lane-head b { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; }
+  .lane-head .score { margin-left: auto; font: 500 11.5px/1 var(--mono); color: var(--muted); }
+  .chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+  .node { position: relative; padding: 16px 18px 18px; border-radius: 12px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+  .node .k { display: block; font: 500 10.5px/1 var(--mono); color: var(--accent); letter-spacing: .08em; margin-bottom: 10px; }
+  .node b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .node small { display: block; color: var(--soft); font-size: 13px; margin-top: 6px; line-height: 1.55; }
+  .node.impact { border-color: rgba(240,113,107,.35); background: linear-gradient(160deg, rgba(240,113,107,.11), rgba(255,255,255,.01) 70%); box-shadow: 0 0 50px -18px rgba(240,113,107,.45); }
+  .node.impact .k { color: var(--high); }
+  .node:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -36px; width: 30px; height: 1px;
+    background: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 9px); background-size: 9px 1px; animation: flow .7s linear infinite; }
+  .node:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -38px; border-left: 6px solid var(--accent); border-block: 4px solid transparent; }
+  @keyframes flow { to { background-position: 9px 0; } }
+  .js .s-chain .node { opacity: .12; translate: 0 12px; transition: opacity .7s ease, translate .7s var(--ease); transition-delay: calc(var(--i) * 220ms + 200ms); }
+  .js .s-chain.in .node { opacity: 1; translate: none; }
+
+  /* ---------- Case files ---------- */
+  .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .case { display: flex; flex-direction: column; padding: 22px 22px 18px; border-radius: var(--r); border: 1px solid var(--line);
+          background: linear-gradient(180deg, rgba(255,255,255,.032), rgba(255,255,255,.012)); box-shadow: inset 0 1px 0 rgba(255,255,255,.045); transition: border-color .3s, transform .3s var(--ease); position: relative; }
+  .case:hover { border-color: var(--line-2); transform: translateY(-2px); }
+  .case.lead-case { border-color: rgba(240,113,107,.28); background: linear-gradient(170deg, rgba(240,113,107,.07), rgba(255,255,255,.012) 55%); }
+  .case-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .case-top small { font: 500 11px/1 var(--mono); color: var(--muted); }
+  .case h3 { font-size: 16.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; margin: 16px 0 8px; text-wrap: balance; }
+  .case > p { color: var(--soft); font-size: 13.5px; line-height: 1.6; margin-bottom: 16px; }
+  .case .tags { margin-bottom: 18px; }
+  .case details { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; }
+  .case summary { cursor: pointer; list-style: none; font: 500 11.5px/1 var(--mono); color: var(--accent); display: flex; align-items: center; gap: 7px; padding: 8px 0; margin: -8px 0; }
+  .case summary .pill { margin: -6px 0 -6px auto; } /* outcome, without making the row taller */
+  .case summary::-webkit-details-marker { display: none; }
+  .case summary::before { content: "▸"; transition: transform .2s; }
+  .case details[open] summary::before { transform: rotate(90deg); }
+  .case ol { margin: 14px 0 0; padding-left: 18px; color: var(--soft); font-size: 13px; line-height: 1.6; }
+  .case ol li + li { margin-top: 7px; }
+  .case ol li::marker { font: 500 11px var(--mono); color: var(--accent); }
+  .case .fix { margin: 12px 0 0; font-size: 13px; color: var(--soft); }
+  .case .fix b { font: 500 10.5px var(--mono); color: var(--ok); letter-spacing: .08em; margin-right: 6px; }
+
+  /* ---------- Proof ---------- */
+  .proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .proj { overflow: hidden; display: flex; flex-direction: column; }
+  .proj:hover { transform: translateY(-2px); }
+  .proj .media { aspect-ratio: 2 / 1; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line);
+                 background: radial-gradient(circle at 50% 130%, rgba(182,168,251,.16), #0b0b0e 70%); }
+  .proj .media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+  .proj:hover .media img { transform: scale(1.04); }
+  .proj .media.contain img { object-fit: contain; width: 86%; height: auto; border-radius: 6px; box-shadow: 0 16px 40px -14px rgba(0,0,0,.8); }
+  .proj .body { padding: 22px 22px 6px; flex: 1; }
+  .proj .title { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+  .proj h3, .findings h3, .toolkit h3 { font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
+  .proj .body > p:not(.mini) { color: var(--soft); font-size: 13.5px; margin: 8px 0 14px; }
+  .proj .foot { padding: 16px 22px 22px; display: grid; }
+  .proj .foot.two { display: flex; flex-wrap: wrap; gap: 8px; }
+  .proj .foot.two .btn { flex: 1 1 auto; }
+  .findings { padding: 24px; display: flex; flex-direction: column; }
+  .findings h3 { margin-top: 10px; }
+  .findings .sub { color: var(--muted); font-size: 13px; margin: 4px 0 22px; }
+  .bars { display: grid; gap: 14px; }
+  .findings .bars { flex: 1; align-content: space-between; }
+  .bar-row { display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; align-items: baseline; }
+  .bar-row span { font-size: 13px; color: var(--soft); }
+  .bar-row b { font: 500 12.5px/1 var(--mono); color: var(--text); }
+  .bar-row i { grid-column: 1 / -1; height: 4px; border-radius: 99px; background: rgba(255,255,255,.06); position: relative; overflow: hidden; }
+  .bar-row i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+                      box-shadow: 0 0 12px rgba(182,168,251,.5); transition: width 1.3s var(--ease) .3s; }
+  .js [data-reveal]:not(.in) .bar-row i::after { width: 0; }
+
+  /* ---------- Badges ---------- */
+  .plat + .plat { margin-top: 40px; }
+  .plat-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .plat-head b { font-size: 15.5px; font-weight: 600; }
+  .plat-head .count { font: 500 11px/1 var(--mono); color: var(--muted); }
+  .plat-head a { margin-left: auto; font: 500 11.5px/1 var(--mono); color: var(--accent); display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; margin-block: -8px; }
+  .plat-head a .i { width: 13px; height: 13px; }
+  .achs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .ach { --t1: #b6a8fb; --t2: #e57cc0; --glow: rgba(182,168,251,.35);
+         position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 24px 14px 18px; border-radius: var(--r);
+         border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.032), rgba(255,255,255,.01)); box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+         transition: border-color .3s, transform .3s var(--ease); }
+  .ach:hover { border-color: var(--line-2); transform: translateY(-3px); }
+  .ach.gold   { --t1: #ffe29a; --t2: #c98a2b; --glow: rgba(242,180,90,.4); }
+  .ach.silver { --t1: #f1f1f6; --t2: #8b8a99; --glow: rgba(220,220,235,.25); }
+  .ach.bronze { --t1: #f2b98a; --t2: #9a5a32; --glow: rgba(214,130,80,.35); }
+  .ach.green  { --t1: #a7f3c4; --t2: #1f9d55; --glow: rgba(74,222,128,.3); }
+  .ach .art { width: 104px; height: 104px; margin-bottom: 10px; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(0,0,0,.6)); transition: transform .5s var(--ease); }
+  .ach:hover .art { transform: rotate(-6deg) scale(1.07); }
+  .medal { position: relative; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; margin: 14px 0 22px;
+           background: conic-gradient(from 210deg, var(--t1), var(--t2), var(--t1), var(--t2), var(--t1)); box-shadow: 0 10px 30px -8px var(--glow), inset 0 0 0 1px rgba(255,255,255,.25);
+           transition: transform .5s var(--ease); }
+  .medal::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #24222e, #0b0a0f 75%); box-shadow: inset 0 2px 6px rgba(0,0,0,.7); }
+  .medal::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%);
+                  background-size: 250% 100%; background-position: 120% 0; transition: background-position .8s ease; }
+  .ach:hover .medal { transform: rotate(-8deg) scale(1.05); }
+  .ach:hover .medal::after { background-position: -40% 0; }
+  .medal .i { position: relative; z-index: 1; width: 30px; height: 30px; stroke: var(--t1); stroke-width: 1.7; filter: drop-shadow(0 0 6px var(--glow)); }
+  .medal .lvl { position: absolute; z-index: 2; bottom: -6px; left: 50%; transform: translateX(-50%); font: 500 10px/1 var(--mono); color: #0b0a0f; background: linear-gradient(135deg, var(--t1), var(--t2)); padding: 3px 7px; border-radius: 999px; white-space: nowrap; }
+  .ach b { font-size: 14px; font-weight: 600; line-height: 1.25; }
+  .ach small { font-size: 12.5px; color: var(--soft); line-height: 1.45; }
+  .ach .when { margin-top: auto; padding-top: 10px; font: 500 10.5px/1 var(--mono); color: var(--muted); }
+  .ach.locked { border-style: dashed; background: transparent; box-shadow: none; }
+  .ach.locked .medal { background: repeating-conic-gradient(#2d2c34 0 8deg, #1a1920 8deg 16deg); box-shadow: none; }
+  .ach.locked .medal .i { stroke: #5b5a66; filter: none; }
+  .ach.locked b, .ach.locked small { color: var(--muted); }
+
+  /* ---------- Method / toolkit / training ---------- */
+  .split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: none; }
+  .step { display: flex; align-items: flex-start; gap: 16px; padding: 20px 22px; }
+  .step:hover { transform: translateX(3px); }
+  .step .n { font: 500 11px/1 var(--mono); color: var(--muted); padding-top: 14px; width: 18px; flex: none; }
+  .step .ico { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; flex: none; color: var(--accent); background: var(--accent-bg); border: 1px solid rgba(182,168,251,.18); }
+  .step .ico .i { width: 19px; height: 19px; }
+  .step b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .step small { display: block; font-size: 13.5px; color: var(--soft); margin-top: 3px; line-height: 1.55; }
+  .toolkit { padding: 24px; }
+  .toolkit h3 { margin: 10px 0 18px; }
+  .toolkit .note { margin-top: 18px; }
+  .rows { display: grid; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 13px; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--line); background: rgba(255,255,255,.015); transition: border-color .2s, background .2s; }
+  .row:hover { border-color: var(--line-2); background: rgba(255,255,255,.03); }
+  .row.surface { padding: 16px 18px; border-radius: var(--r); }
+  .mono-badge { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; flex: none; font: 500 11.5px/1 var(--mono); color: var(--accent); background: var(--accent-bg); border: 1px solid rgba(182,168,251,.16); }
+  .row b, .row-head b { display: block; font-size: 14px; font-weight: 600; }
+  .row small, .row-head small { display: block; font-size: 12.5px; color: var(--muted); }
+  .row .end { margin-left: auto; }
+  .labs-card { padding: 24px; }
+  .row-head { display: flex; align-items: center; gap: 13px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .row-head .pill { margin-left: auto; }
+  .labs-sub { color: var(--muted); margin-bottom: 16px; }
+  .row.focus { border-color: rgba(242,180,90,.3); background: linear-gradient(90deg, rgba(242,180,90,.07), rgba(255,255,255,.015) 70%); }
+
+  /* ---------- Feedback ---------- */
+  .quotes { columns: 3; column-gap: 16px; }
+  blockquote { break-inside: avoid; margin: 0 0 16px; padding: 24px; }
+  blockquote p { color: #e4e4e7; font-size: 15px; line-height: 1.6; letter-spacing: -.005em; }
+  blockquote p::before { content: "“"; display: block; font: 700 40px/1 var(--sans); height: 22px; margin-bottom: 6px;
+                         background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  blockquote footer { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  blockquote footer b { color: var(--text); font-weight: 600; }
+  blockquote footer a { color: var(--accent); }
+
+  /* ---------- Contact ---------- */
+  .cta { text-align: center; padding-top: 128px; padding-bottom: 136px; isolation: isolate; }
+  .clip { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+  .cta .aura { top: auto; bottom: -300px; left: 50%; margin-left: -500px; }
+  .cta h2 { font-size: clamp(40px, 6.2vw, 80px); font-weight: 700; letter-spacing: -.05em; line-height: 1; margin: 30px auto 0; max-width: none; }
+  .cta h2 span { background: linear-gradient(100deg, #efeaff, var(--accent) 50%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cta .lede { margin: 22px auto 36px; font-size: 17px; max-width: 54ch; }
+  .cta .btns { justify-content: center; }
+  .cta .hint { margin-top: 26px; font: 500 11.5px/1 var(--mono); color: var(--muted); }
+  .site-foot { position: relative; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 26px var(--pad); font: 500 11.5px/1.6 var(--mono); color: var(--muted); }
+  .site-foot::before { content: ""; position: absolute; top: -1px; left: -100vw; right: -100vw; height: 1px; background: var(--line); }
+  .site-foot b { color: var(--accent); font-weight: 500; }
+
+  /* ---------- Reveal ---------- */
+  .js [data-reveal] { opacity: 0; translate: 0 26px; transition: opacity .9s ease, translate .9s var(--ease); }
+  .js [data-reveal].in { opacity: 1; translate: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1180px) {
+    :root { --pad: 48px; }
+    .achs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .chain { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .node::before, .node::after { display: none; }
+    .cases, .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .proof-grid .findings { grid-column: 1 / -1; }
+    .quotes { columns: 2; }
+  }
+  @media (max-width: 960px) {
+    .hero-grid, .report-grid, .split, .split.even { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; padding-left: var(--pad); }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .pages { min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 48px; }
+    .pages a:not(.badge) { position: static; width: auto; transform: none !important; }
+    .achs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) { /* keep in step with the menu's matchMedia in site.js */
+    .nav-links { display: none; }
+    .nav-links + .nav-cta { margin-left: auto; }
+    @supports selector(:popover-open) {
+      .btn.menu-btn { display: inline-flex; }
+      .nav-links { position: fixed; inset: 68px 14px auto auto; width: 232px; max-height: calc(100vh - 80px); overflow-y: auto; margin: 0; padding: 8px;
+                   background: #111114; border: 1px solid var(--line-2); border-radius: var(--r); box-shadow: 0 30px 80px -20px rgba(0,0,0,.85); }
+      .nav-links:popover-open { display: grid; }
+      .nav-links a { padding: 12px 14px; font-size: 15px; }
+    }
+  }
+  @media (max-width: 720px) {
+    :root { --pad: 20px; }
+    .menu-only { display: block; }
+    body { font-size: 14.5px; }
+    .frame, .nav-in { border-inline: 0; }
+    .nav-in { padding: 0 14px 0 16px; }
+    .nav-cta .ghost { display: none; }
+    .sec { padding-top: 72px; padding-bottom: 72px; }
+    .sec::after, .stats::after { display: none; }
+    .sec-head { margin-bottom: 36px; }
+    .hero { padding-top: 56px; }
+    .name { font-size: clamp(52px, 17vw, 96px); white-space: normal; }
+    .hero-role i { display: none; }
+    .hero-role span { display: block; }
+    .hero-grid { margin-top: 36px; }
+    .tagline { font-size: 23px; }
+    .stats { margin-top: 64px; }
+    .stat { padding: 26px 20px 28px; }
+    .stat b { font-size: 40px; }
+    .chain, .cases, .proof-grid { grid-template-columns: minmax(0, 1fr); }
+    .achs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ach .art { width: 84px; height: 84px; }
+    .quotes { columns: 1; }
+    .cvss { display: none; }
+    .btns .btn.lg:not(.icon) { flex: 1 1 auto; }
+    .term { font-size: 11.5px; }
+    .term .body { height: 320px; }
+    .cta { padding-top: 88px; padding-bottom: 96px; }
+  }
+  .skip { position: fixed; left: 16px; top: -64px; z-index: 100; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 14px;
+          color: #100d1c; background: linear-gradient(180deg, #e2dbff, #b6a8fb 85%); transition: top .15s; }
+  .skip:focus { top: 12px; }
+
+  /* Résumé format picker */
+  .cv-pick { width: min(440px, calc(100vw - 32px)); max-width: none; padding: 0; margin: auto; color: var(--text); background: #111114;
+             border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(182,168,251,.07); }
+  .cv-pick::backdrop { background: rgba(5,5,7,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .cv-pick[open] { animation: cv-pop .22s var(--ease); }
+  @keyframes cv-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+  .cv-in { padding: 22px; }
+  .cv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .cv-head h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
+  .cv-head p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .cv-x { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--soft); cursor: pointer; transition: color .2s, background .2s; }
+  .cv-x:hover { color: var(--text); background: var(--surface-2); }
+  .cv-opts { display: grid; gap: 8px; }
+  .cv-opt { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px; transition: border-color .2s, background .2s, transform .2s var(--ease); }
+  .cv-opt:hover, .cv-opt:focus-visible { border-color: rgba(182,168,251,.45); background: var(--accent-bg); transform: translateY(-1px); }
+  .cv-opt > span:nth-child(2) { flex: 1; min-width: 0; }
+  .cv-opt b { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .cv-opt small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+  .cv-opt > .i { width: 18px; height: 18px; color: var(--muted); transition: color .2s; }
+  .cv-opt:hover > .i, .cv-opt:focus-visible > .i { color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .cv-pick[open] { animation: none; } .cv-opt:hover, .cv-opt:focus-visible { transform: none; } }
+
+  @media print {
+    :root { color-scheme: light; /* without this the page margins print black */
+            --bg: #fff; --text: #111; --soft: #333; --muted: #555; --line: #ddd; --line-2: #ccc;
+            --accent: #5b4bc4; --high: #b3261e; --med: #8a5200; --ok: #15703c; }
+    html, body { background: #fff; color: #111; }
+    code, td, blockquote p, .tags span, .chip { color: #222; }
+    body::after, .gutter, .aura, .nav, .skip, .hero-term, .try, .cta .hint, .pages, .clip, .cv-pick { display: none !important; }
+    .js [data-reveal], .js .s-chain .node { opacity: 1 !important; translate: none !important; }
+    .js [data-reveal] .bar-row i::after { width: var(--w) !important; }
+    .sec { padding: 20px 0; break-inside: auto; } .hero { padding: 0; } .frame { border: 0; max-width: none; }
+    .sec-head, .plat-head, .lane-head { margin-bottom: 22px; break-inside: avoid; break-after: avoid; } /* keep headings with what follows */
+    .split { display: block; } .split > * + * { margin-top: 20px; } .cta { break-inside: avoid; }
+    .name .scr, .name .scr + .scr, .stat b, .cta h2 span { -webkit-text-fill-color: #111; color: #111; background: none; }
+    blockquote p::before { color: var(--accent); background: none; }
+    .surface, .case, .node, .ach, blockquote, .row { background: none !important; box-shadow: none !important; break-inside: avoid; }
+    .case details > *:not(summary) { display: block; }
+    a[href^="http"]:not(.btn)::after { content: " (" attr(href) ")"; font-size: 10px; color: #555; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aura, .status::before, .node::after { animation: none; }
+    .surface:hover, .case:hover, .ach:hover, .btn:hover, .step:hover, .proj:hover { transform: none; }
+  }
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="7" width="8" height="13" rx="4"/><path d="M12 11v9M9.5 4.5 11 7M14.5 4.5 13 7M4 11h4M16 11h4M4 16h4M16 16h4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><path d="M15.4 9.6A6 6 0 1 1 9.6 15.4"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.2.3-2.4 0-3.5 0 0-1 0-3 1.5a14 14 0 0 0-8 0C6 2 5 2 5 2c-.3 1.2-.3 2.4 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1.1-.9 1.7-.2.6-.2 1.2-.1 1.8v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><path d="M12 7.5 16.5 12 12 16.5 7.5 12z"/><path d="M12 4.5 19.5 12 12 19.5 4.5 12z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="gutter l" aria-hidden="true"></div>
+<div class="gutter r" aria-hidden="true"></div>
+
+<div class="page">
+<a class="skip" href="#top">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="assets/avatar.webp" alt="" width="28" height="28"><span>Greasy Sweet</span><i class="live" title="Open to work"></i></a>
+    <ul class="nav-links" id="menu" popover>
+      <li><a href="#report">Report</a></li>
+      <li><a href="#cases">Case files</a></li>
+      <li><a href="#proof">Proof</a></li>
+      <li><a href="#badges">Badges</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="menu-only"><a href="assets/Resume.pdf" data-resume aria-haspopup="dialog">Résumé</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn sm ghost" href="assets/Resume.pdf" data-resume aria-haspopup="dialog">Résumé</a>
+      <a class="btn sm primary" href="mailto:greasysweetsec@gmail.com?subject=Let%27s%20talk">Hire me</a>
+      <button class="btn sm menu-btn" type="button" popovertarget="menu" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="frame">
+<main>
+
+  <!-- ===== Hero ===== -->
+  <header class="hero" id="top" data-reveal>
+    <div class="aura" aria-hidden="true"></div>
+    <div class="hero-top">
+      <span class="status">Open to junior pentest &amp; AppSec roles</span>
+      <span class="hero-role"><span>Web security researcher</span><i aria-hidden="true"> · </i><span>Bug bounty hunter</span></span>
+    </div>
+    <h1 class="name" aria-label="Greasy Sweet"><span class="scr" aria-hidden="true">Greasy</span> <span class="scr" aria-hidden="true">Sweet</span></h1>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="tagline">I find the bugs <em>before someone else does.</em></p>
+        <p class="role">XSS and filter bypasses, broken access control, SSO token theft, and clear reports that get them fixed.</p>
+        <ul class="chips" aria-label="Quick facts">
+          <li class="chip"><svg class="i"><use href="#i-pin"/></svg>Louisiana, USA</li>
+          <li class="chip"><svg class="i"><use href="#i-clock"/></svg>US Central</li>
+          <li class="chip"><svg class="i"><use href="#i-globe"/></svg>Remote</li>
+          <li class="chip"><svg class="i"><use href="#i-shield"/></svg>Intigriti</li>
+          <li class="chip"><svg class="i"><use href="#i-target"/></svg>HackerOne</li>
+          <li class="chip"><svg class="i"><use href="#i-bug"/></svg>OpenBugBounty</li>
+        </ul>
+        <div class="btns">
+          <a class="btn lg primary" href="assets/Redacted_Pentest_Report.pdf"><svg class="i"><use href="#i-file"/></svg>Read my pentest report</a>
+          <a class="btn lg" href="assets/Resume.pdf" data-resume aria-haspopup="dialog"><svg class="i"><use href="#i-briefcase"/></svg>Résumé</a>
+          <a class="btn lg icon" href="https://github.com/GreasySweet" rel="noopener" aria-label="GitHub"><svg class="i"><use href="#i-github"/></svg></a>
+        </div>
+      </div>
+
+      <div class="hero-term">
+        <div class="term">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>greasy@parrot: ~/recon</span></div>
+        <div class="body" role="log" aria-live="polite" aria-label="Interactive terminal">
+          <div class="ln"><span class="ps">$</span><span>subfinder -d target.redacted -silent | httpx -silent</span></div>
+          <div class="ln"><span class="tag g">[live]</span><span>hosts resolved → live.txt</span></div>
+          <div class="ln c"><span class="ps">#</span><span>reading the JS bundle in DevTools</span></div>
+          <div class="ln"><span class="tag m">[medium]</span><span>F-05 hardcoded API keys <span class="hl">main.*.dist.js</span></span></div>
+          <div class="ln c"><span class="ps">#</span><span>manual testing in Burp: where does input land?</span></div>
+          <div class="ln"><span class="tag m">[medium]</span><span>F-01 HTML injection <span class="hl">+</span> F-04 static CSP nonce</span></div>
+          <div class="ln"><span class="tag h">[high]</span><span>F-06 bearer token theft via blob upload <span class="hl">7.7</span></span></div>
+          <div class="ln c"><span class="ps">#</span><span>F-04 + F-06 chained → session compromise. reported.</span></div>
+        </div>
+      </div>
+        <div class="try" role="group" aria-label="Terminal commands to try">
+        <span>try →</span>
+        <button type="button" data-cmd="whoami">whoami</button>
+        <button type="button" data-cmd="report">report</button>
+        <button type="button" data-cmd="findings">findings</button>
+        <button type="button" data-cmd="cases">cases</button>
+        <button type="button" data-cmd="badges">badges</button>
+        <button type="button" data-cmd="contact">contact</button>
+        <button type="button" data-cmd="sudo hire greasy">sudo hire greasy</button>
+      </div>
+      </div>
+    </div>
+
+    <div class="stats" role="group" aria-label="Track record">
+      <div class="stat"><b data-count>40+</b><span>vulnerabilities reported</span></div>
+      <div class="stat"><b data-count>9+</b><span>bounties paid</span></div>
+      <div class="stat"><b data-count>20+</b><span>websites fixed</span></div>
+      <div class="stat"><b data-count>1</b><span>high severity on Intigriti</span></div>
+    </div>
+  </header>
+
+  <!-- ===== 01 Report ===== -->
+  <section class="sec" id="report" aria-labelledby="report-title" data-reveal>
+      <div class="sec-head">
+        <p class="kicker"><b>01</b>Featured report</p>
+        <div class="sec-title">
+          <div>
+            <h2 id="report-title">Web app assessment: HTML injection and session takeover</h2>
+            <p class="lede">Paid&nbsp;client&nbsp;work · April&nbsp;2026 · 6&nbsp;findings,&nbsp;all&nbsp;fixed · 10&nbsp;pages · target&nbsp;redacted · published&nbsp;with&nbsp;permission</p>
+          </div>
+        </div>
+      </div>
+    <div class="report-grid">
+      <div>
+        <p class="body-lg">Stored HTML injection chained with a <b>static CSP nonce</b> can force a full top-frame redirect. The same nonce lets an SVG disguised as a JPEG run from a same-origin blob URL and read <b>bearer and refresh tokens</b> out of IndexedDB. Every finding has root cause in the source, a CVSS 3.1 vector, reproduction steps and a specific fix.</p>
+        <table>
+          <thead><tr><th>ID</th><th>Finding</th><th class="cvss">CVSS</th><th class="sev">Severity</th></tr></thead>
+          <tbody>
+            <tr class="top"><td class="id">F-06</td><td>Bearer token extraction via blob upload</td><td class="cvss">7.7</td><td class="sev"><span class="pill high">HIGH</span></td></tr>
+            <tr><td class="id">F-01</td><td>HTML injection in conversation messages</td><td class="cvss">5.4</td><td class="sev"><span class="pill med">MEDIUM</span></td></tr>
+            <tr><td class="id">F-02</td><td>Stored HTML injection across five form fields</td><td class="cvss">5.4</td><td class="sev"><span class="pill med">MEDIUM</span></td></tr>
+            <tr><td class="id">F-03</td><td>Unencoded HTML in generated reports</td><td class="cvss">5.4</td><td class="sev"><span class="pill med">MEDIUM</span></td></tr>
+            <tr><td class="id">F-05</td><td>Hardcoded API keys in public bundle</td><td class="cvss">5.3</td><td class="sev"><span class="pill med">MEDIUM</span></td></tr>
+            <tr><td class="id">F-04</td><td>Static CSP nonce</td><td class="cvss">4.4</td><td class="sev"><span class="pill med">MEDIUM</span></td></tr>
+          </tbody>
+        </table>
+        <a class="btn lg primary" href="assets/Redacted_Pentest_Report.pdf"><svg class="i"><use href="#i-file"/></svg>Read the full report (PDF)<svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pages">
+        <a class="p2" href="assets/Redacted_Pentest_Report.pdf" aria-label="Report page 3: F-01 finding detail"><img src="assets/report-f01.png" alt="" width="510" height="660" loading="lazy"></a>
+        <a class="p1" href="assets/Redacted_Pentest_Report.pdf" aria-label="Report cover page"><img src="assets/report-cover.png" alt="" width="510" height="660" loading="lazy"></a>
+        <a class="badge" href="assets/Redacted_Pentest_Report.pdf">click to open<span class="sr"> the report</span> · 10 pages</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 Attack chain ===== -->
+  <section class="sec s-chain" id="chain" aria-labelledby="chain-title" data-reveal>
+      <div class="sec-head">
+        <p class="kicker"><b>02</b>Attack chain</p>
+        <div class="sec-title">
+          <div>
+            <h2 id="chain-title">How the bugs chain together</h2>
+            <p class="lede">Two paths from the featured report, both starting from a low-privilege account. One ends in a forced redirect, the other in a stolen session.</p>
+          </div>
+        </div>
+      </div>
+    <div class="lane">
+      <div class="lane-head"><span class="pill med">CHAIN A</span><b>Stored injection → forced redirect</b><span class="score">F-01 · F-02 · F-04</span></div>
+      <ol class="chain">
+        <li class="node" style="--i:0"><span class="k">STEP 1 · F-01</span><b>Post an entity-encoded iframe</b><small>A comment containing <code>&amp;lt;iframe&amp;gt;</code> passes the first escaping step untouched.</small></li>
+        <li class="node" style="--i:1"><span class="k">STEP 2 · ROOT CAUSE</span><b>The renderer decodes it back</b><small><code>escapeText()</code> and <code>charactersToHTML()</code> cancel out, so <code>innerHTML</code> gets a live iframe.</small></li>
+        <li class="node" style="--i:2"><span class="k">STEP 3 · F-04</span><b>Static CSP nonce</b><small>The nonce never rotates, so script inside the injected frame is allowed to run.</small></li>
+        <li class="node impact" style="--i:3"><span class="k">IMPACT</span><b>Viewers can be redirected</b><small><code>window.top.location</code> can send anyone who opens the thread to an attacker page.</small></li>
+      </ol>
+    </div>
+    <div class="lane">
+      <div class="lane-head"><span class="pill high">CHAIN B</span><b>Malicious upload → session takeover</b><span class="score">F-06 · CVSS 7.7 · uses F-04</span></div>
+      <ol class="chain">
+        <li class="node" style="--i:4"><span class="k">STEP 1</span><b>Upload an SVG named .jpg</b><small>The upload is accepted with a script embedded in the SVG.</small></li>
+        <li class="node" style="--i:5"><span class="k">STEP 2</span><b>Same-origin blob URL</b><small>The platform wraps the file in a <code>blob:</code> URL on the app&#39;s own origin.</small></li>
+        <li class="node" style="--i:6"><span class="k">STEP 3 · F-04</span><b>Victim opens the image in a new tab</b><small>The static nonce lets the script run as the app and read IndexedDB.</small></li>
+        <li class="node impact" style="--i:7"><span class="k">IMPACT · HIGH</span><b>Bearer + refresh tokens stolen</b><small>Arbitrary authenticated API calls as the victim.</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 03 Case files ===== -->
+  <section class="sec" id="cases" aria-labelledby="cases-title" data-reveal>
+      <div class="sec-head">
+        <p class="kicker"><b>03</b>Case files</p>
+        <div class="sec-title">
+          <div>
+            <h2 id="cases-title">More from my reports</h2>
+            <p class="lede">Bug bounty submissions, summarized. Five were paid; one was a duplicate, already reported by someone else. Targets, hostnames, endpoints and tokens are redacted.</p>
+          </div>
+        </div>
+      </div>
+    <div class="cases">
+
+    <article class="case lead-case">
+      <div class="case-top"><span class="pill high">ACCOUNT TAKEOVER</span><small>partner SSO flow</small></div>
+      <h3>Open redirect leaks SSO session tokens</h3>
+      <p>An SSO start endpoint redirected to any <code>returnTo</code> URL and added the logged-in user's session token to it. Point <code>returnTo</code> at an attacker server and the attacker gets the token before the partner site does.</p>
+      <div class="tags"><span>CWE-601</span><span>CWE-294</span><span>Token replay</span><span>Burp</span></div>
+      <details>
+        <summary>read the write-up<span class="pill dup"><span class="sr">Outcome: </span>DUPLICATE</span></summary>
+        <ol>
+          <li>Confirmed the bare redirect while logged out: the endpoint sent a 307 to an outside domain, even when the <code>clientId</code> was invalid.</li>
+          <li>While logged in, with the partner site as <code>returnTo</code>, caught the 307 in Burp before the browser could follow it. The <code>Location</code> header carried an encrypted <code>sessionid</code> of about 180 characters.</li>
+          <li>Pasted that URL into a clean browser and was logged straight in as the account owner on the partner site, with no password and no second factor.</li>
+          <li>Pointed <code>returnTo</code> at a domain I control and confirmed the session token arrived there.</li>
+          <li>The token only works once, but that doesn't help: in the real attack the legitimate site never receives it, so the attacker always uses it first.</li>
+        </ol>
+        <p class="fix"><b>FIX</b>Allowlist <code>returnTo</code> per client and bind the token to the client's origin.</p>
+      </details>
+    </article>
+
+    <article class="case">
+      <div class="case-top"><span class="pill high">BROKEN AUTHZ</span><small>online store reviews API</small></div>
+      <h3>Shop API token exposes customer PII and allows forged reviews</h3>
+      <p>A valid shop-scoped token, found in public historical responses, opened reviewer and order data. It also returned more review-form tokens that could edit reviews as other customers. I reproduced this across multiple stores.</p>
+      <div class="tags"><span>Access control</span><span>PII</span><span>Passive recon</span></div>
+      <details>
+        <summary>read the write-up<span class="pill ok"><span class="sr">Outcome: </span>PAID</span></summary>
+        <ol>
+          <li>Found an unexpired shop API token and a review-form token in archived public responses.</li>
+          <li>The reviews and orders endpoints returned customer names, emails, phone numbers and order IDs, plus store-owner contact details.</li>
+          <li>A form endpoint handed back review-form tokens for <em>other</em> reviews in the same shop.</li>
+          <li>Those tokens weren't tied to a specific reviewer, so they could edit or submit reviews on a customer's behalf.</li>
+          <li>I left the email-sending endpoints untested so real users wouldn't be affected, and offered to share live tokens privately rather than put them in the report.</li>
+        </ol>
+        <p class="fix"><b>FIX</b>Bind review tokens to one reviewer and one action, and scope and rotate shop tokens.</p>
+      </details>
+    </article>
+
+    <article class="case">
+      <div class="case-top"><span class="pill high">IDOR</span><small>SaaS notes app</small></div>
+      <h3>Read and write access to other users' notebooks</h3>
+      <p>An empty key sent to the image API returned a signed URL for the root of the storage bucket. The notebook IDs listed there let me read another user's notebooks and upload files into them.</p>
+      <div class="tags"><span>IDOR</span><span>Signed URLs</span><span>S3</span></div>
+      <details>
+        <summary>read the write-up<span class="pill ok"><span class="sr">Outcome: </span>PAID</span></summary>
+        <ol>
+          <li>Sent the download endpoint an empty <code>key</code>. The signed URL it returned listed every user's files and notebook IDs.</li>
+          <li>Created a separate victim account to test against. An upload from the attacker account using the victim's notebook and page IDs appeared in the victim's asset dashboard.</li>
+          <li>Changing <code>notebookId</code> on the page-structure endpoint returned the victim's pages, assets and collaborator details.</li>
+        </ol>
+        <p class="fix"><b>FIX</b>Check ownership server-side for every object, and never sign a bucket-root key.</p>
+      </details>
+    </article>
+
+    <article class="case">
+      <div class="case-top"><span class="pill med">CLOUD MISCONFIG</span><small>retail product page</small></div>
+      <h3>Public S3 bucket holding customer receipts and a .pfx certificate</h3>
+      <p>I traced an asset on a product page back to a world-readable bucket. Besides public images, it held photos of customer receipts, a password-protected <code>.pfx</code> certificate and server config files.</p>
+      <div class="tags"><span>S3</span><span>PII</span><span>Secret exposure</span></div>
+      <details>
+        <summary>read the write-up<span class="pill ok"><span class="sr">Outcome: </span>PAID</span></summary>
+        <ol>
+          <li>Followed a product-page image URL back to its S3 bucket.</li>
+          <li>Found customer receipt images under a <code>receipts/</code> path, which can reveal purchase details and customer PII.</li>
+          <li>Also listed a locked <code>.pfx</code> certificate, an <code>s3fs-private</code> directory, <code>.htaccess</code> and JS files that could leak configuration.</li>
+        </ol>
+        <p class="fix"><b>FIX</b>Block public access, serve receipts through short-lived signed URLs, and rotate the certificate.</p>
+      </details>
+    </article>
+
+    <article class="case">
+      <div class="case-top"><span class="pill med">DANGLING DNS</span><small>corporate subdomain</small></div>
+      <h3>A stranger's website served from a company subdomain</h3>
+      <p>An old A record still pointed to a VPS IP that had been reassigned. A third party's gaming site was being served under the company's domain, and the next owner of that IP could serve anything there.</p>
+      <div class="tags"><span>Subdomain takeover</span><span>DNS</span><span>dig · whois</span></div>
+      <details>
+        <summary>read the write-up<span class="pill ok"><span class="sr">Outcome: </span>PAID</span></summary>
+        <ol>
+          <li><code>dig</code> showed the subdomain resolving to an IP at a shared VPS host.</li>
+          <li><code>whois</code> confirmed the IP block was leased to unrelated customers.</li>
+          <li>Opening the subdomain in a browser showed a third-party gaming community site that linked back to its real domain.</li>
+          <li>Why this matters: content there inherits the parent domain's trust, including cookies scoped to the parent domain, CSP allowlists and email link filters.</li>
+        </ol>
+        <p class="fix"><b>FIX</b>Remove the stale record and audit DNS for records pointing at infrastructure the company no longer owns.</p>
+      </details>
+    </article>
+
+    <article class="case">
+      <div class="case-top"><span class="pill med">XSS × 3</span><small>three properties, one program</small></div>
+      <h3>Three reflected XSS bugs, three different filter bypasses</h3>
+      <p>Three search parameters reflected input without encoding it. Each one had some filtering in place, and each needed a different payload to get past it.</p>
+      <div class="tags"><span>CWE-79</span><span>WAF bypass</span><span>Filter evasion</span></div>
+      <details>
+        <summary>read the write-up<span class="pill ok"><span class="sr">Outcome: </span>PAID</span></summary>
+        <ol>
+          <li><b>Map app, <code>q</code>:</b> common tags were stripped, but <code>&lt;iframe onload=…&gt;</code> got through and ran reliably.</li>
+          <li><b>Article search:</b> the WAF returned 403 for <code>&lt;script&gt;</code>. Closing the attribute with <code>"&gt;</code> and then using <code>&lt;img onerror&gt;</code> executed.</li>
+          <li><b>Site search:</b> input was filtered here too, but an <code>&lt;img src=x onerror&gt;</code> payload got through and ran with access to <code>document.cookie</code>.</li>
+        </ol>
+        <p class="fix"><b>FIX</b>Encode output for the context it lands in, and add a strict CSP. A blocklist WAF isn't a fix.</p>
+      </details>
+    </article>
+
+  </div>
+    <p class="note">When a bug needed a victim, I used test accounts I created. I stopped once the impact was proven and left out anything that could hurt real users.</p>
+  </section>
+
+  <!-- ===== 04 Proof ===== -->
+  <section class="sec" id="proof" aria-labelledby="proof-title" data-reveal>
+      <div class="sec-head">
+        <p class="kicker"><b>04</b>Proof</p>
+        <div class="sec-title">
+          <div>
+            <h2 id="proof-title">Verified, acknowledged, counted</h2>
+            <p class="lede">Things you can check: a high severity finding verified by Intigriti, a public hall of fame, and what I find most.</p>
+          </div>
+        </div>
+      </div>
+    <div class="proof-grid">
+      <article class="proj surface">
+        <div class="media"><img src="assets/high_severity.webp" alt="Intigriti badge: High Alert, valid high severity submission, unlocked 17 March 2026" width="1200" height="600" loading="lazy"></div>
+        <div class="body">
+          <p class="mini">Verified</p>
+          <div class="title"><h3>Intigriti: high severity</h3><span class="pill acc">★ Featured</span></div>
+          <p>Valid high severity submission on a private program, plus medium severity findings.</p>
+          <div class="tags"><span>High</span><span>Private program</span></div>
+        </div>
+        <div class="foot"><a class="btn" href="https://app.intigriti.com/profile/greasysweet" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>View profile</a></div>
+      </article>
+
+      <article class="proj surface">
+        <div class="media contain"><img src="assets/5da.png" alt="Acknowledgement listing on the 5th Dunstable Scouts website" width="547" height="141" loading="lazy"></div>
+        <div class="body">
+          <p class="mini">Hall of fame</p>
+          <div class="title"><h3>5th Dunstable Scouts</h3></div>
+          <p>Reflected XSS in a custom PHP app. Reported with a reproducible PoC and fix guidance, then verified fixed.</p>
+          <div class="tags"><span>XSS</span><span>OpenBugBounty</span><span>ISO/IEC 29147</span></div>
+        </div>
+        <div class="foot two"><a class="btn" href="https://5thdunstablescouts.org.uk/acknowledgements.php" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Acknowledgement</a><a class="btn" href="https://www.openbugbounty.org/reports/4255291/" rel="noopener"><svg class="i"><use href="#i-bug"/></svg>OBB report</a></div>
+      </article>
+
+      <div class="surface findings">
+        <p class="mini">By type</p>
+        <h3>What I find</h3>
+        <p class="sub">Intigriti, HackerOne, OpenBugBounty and private programs</p>
+        <div class="bars">
+          <div class="bar-row"><span>Cross-site scripting</span><b>30+</b><i style="--w:100%"></i></div>
+          <div class="bar-row"><span>SQL injection</span><b>2</b><i style="--w:8%"></i></div>
+          <div class="bar-row"><span>Secret exposure</span><b>2</b><i style="--w:8%"></i></div>
+          <div class="bar-row"><span>PII exposure</span><b>2</b><i style="--w:8%"></i></div>
+          <div class="bar-row"><span>Broken access control / IDOR</span><b>2</b><i style="--w:8%"></i></div>
+          <div class="bar-row"><span>CSRF</span><b>1</b><i style="--w:4%"></i></div>
+          <div class="bar-row"><span>Open redirect → account takeover</span><b>1</b><i style="--w:4%"></i></div>
+          <div class="bar-row"><span>Subdomain takeover</span><b>1</b><i style="--w:4%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 Badges ===== -->
+  <section class="sec" id="badges" aria-labelledby="achs-title" data-reveal>
+      <div class="sec-head">
+        <p class="kicker"><b>05</b>Achievements</p>
+        <div class="sec-title">
+          <div>
+            <h2 id="achs-title">Badges unlocked</h2>
+            <p class="lede">Earned on bug bounty and training platforms. The Intigriti badges link to the profile where you can verify them.</p>
+          </div>
+        </div>
+      </div>
+    <div class="plat">
+    <div class="plat-head"><b>Intigriti</b><span class="count">4 badges</span><a href="https://app.intigriti.com/profile/greasysweet" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>verify on Intigriti</a></div>
+    <ul class="achs">
+      <li class="ach"><img class="art" src="assets/badges/intigriti/high_severity.webp" alt="Intigriti High Alert badge" width="256" height="256" loading="lazy"><b>High Alert</b><small>Valid high severity submission</small><span class="when">17 Mar 2026</span></li>
+      <li class="ach"><img class="art" src="assets/badges/intigriti/medium_severity.webp" alt="Intigriti Impact Maker badge" width="256" height="256" loading="lazy"><b>Impact Maker</b><small>Valid medium severity submission</small><span class="when">24 Sep 2025</span></li>
+      <li class="ach"><img class="art" src="assets/badges/intigriti/web_slinger.webp" alt="Intigriti The Web Slinger badge" width="256" height="256" loading="lazy"><b>The Web Slinger</b><small>Valid submission on a URL asset</small><span class="when">24 Sep 2025</span></li>
+      <li class="ach"><img class="art" src="assets/badges/intigriti/one_valid_submission.webp" alt="Intigriti Bronze Finder badge" width="256" height="256" loading="lazy"><b>Bronze Finder</b><small>First valid submission</small><span class="when">24 Sep 2025</span></li>
+    </ul>
+  </div>
+
+  <!-- To add a platform: save its badge images in assets/badges/<platform>/ and copy this block.
+  <div class="plat">
+    <div class="plat-head"><b>Hack The Box</b><span class="count">N badges</span><a href="PROFILE_URL" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>verify on Hack The Box</a></div>
+    <ul class="achs">
+      <li class="ach"><img class="art" src="assets/badges/htb/FILE.webp" alt="Hack The Box NAME badge" width="256" height="256" loading="lazy"><b>NAME</b><small>WHAT IT'S FOR</small><span class="when">DATE</span></li>
+    </ul>
+  </div>
+  -->
+
+  <div class="plat">
+    <div class="plat-head"><b>Milestones</b><span class="count">across all platforms</span></div>
+    <ul class="achs">
+      <li class="ach gold"><span class="medal"><svg class="i"><use href="#i-trophy"/></svg><span class="lvl">HoF</span></span><b>Hall of Fame</b><small>Acknowledged by 5th Dunstable Scouts</small><span class="when">OpenBugBounty</span></li>
+      <li class="ach gold"><span class="medal"><svg class="i"><use href="#i-coins"/></svg><span class="lvl">9+</span></span><b>Bounty Hunter</b><small>9+ bounties paid</small><span class="when">bug bounty</span></li>
+      <li class="ach green"><span class="medal"><svg class="i"><use href="#i-check"/></svg><span class="lvl">20+</span></span><b>Patch Maker</b><small>20+ websites fixed after my reports</small><span class="when">disclosure</span></li>
+      <li class="ach"><span class="medal"><svg class="i"><use href="#i-star"/></svg><span class="lvl">40+</span></span><b>Prolific</b><small>40+ vulnerabilities reported</small><span class="when">all platforms</span></li>
+      <li class="ach locked"><span class="medal"><svg class="i"><use href="#i-lock"/></svg></span><b>BSCP</b><small>Burp Suite Certified Practitioner</small><span class="when">in prep</span></li>
+    </ul>
+  </div>
+  </section>
+
+  <!-- ===== 06 Method ===== -->
+  <section class="sec" id="method" aria-labelledby="process-title" data-reveal>
+      <div class="sec-head">
+        <p class="kicker"><b>06</b>Method</p>
+        <div class="sec-title">
+          <div>
+            <h2 id="process-title">How I test</h2>
+            <p class="lede">Bug bounty hunter · freelance · March 2025 to present</p>
+          </div>
+        </div>
+      </div>
+    <div class="split">
+      <ol class="steps">
+        <li class="step surface"><span class="n">01</span><div class="ico"><svg class="i"><use href="#i-search"/></svg></div><div><b>Recon</b><small>Custom Python recon for subdomains, endpoints and parameters, plus Nuclei run against JavaScript files for exposed secrets.</small></div></li>
+        <li class="step surface"><span class="n">02</span><div class="ico"><svg class="i"><use href="#i-map"/></svg></div><div><b>Map the attack surface</b><small>Walk the app in Burp and find where user input is rendered, stored or trusted.</small></div></li>
+        <li class="step surface"><span class="n">03</span><div class="ico"><svg class="i"><use href="#i-target"/></svg></div><div><b>Exploit &amp; chain</b><small>Manual testing for XSS, injection, CSRF and access control, then chain low-impact bugs into real impact.</small></div></li>
+        <li class="step surface"><span class="n">04</span><div class="ico"><svg class="i"><use href="#i-file"/></svg></div><div><b>Report &amp; retest</b><small>Reproducible PoC, impact ranking and a specific fix, disclosed per ISO/IEC 29147. Retest once it&#39;s patched.</small></div></li>
+      </ol>
+      <div class="toolkit surface">
+        <p class="mini">Toolkit</p>
+        <h3>What I reach for</h3>
+        <div class="rows">
+          <div class="row"><span class="mono-badge">Bp</span><div><b>Burp Suite</b><small>Manual testing &amp; request tampering</small></div></div>
+          <div class="row"><span class="mono-badge">Py</span><div><b>Python</b><small>Custom recon tools, wordlists &amp; PoCs</small></div></div>
+          <div class="row"><span class="mono-badge">Nu</span><div><b>Nuclei</b><small>Templated scanning of JS endpoints</small></div></div>
+          <div class="row"><span class="mono-badge">ff</span><div><b>ffuf</b><small>Content &amp; parameter fuzzing</small></div></div>
+          <div class="row"><span class="mono-badge">Sf</span><div><b>Subfinder · assetfinder · httpx · gau</b><small>Subdomains, live hosts, URL history</small></div></div>
+          <div class="row"><span class="mono-badge">aws</span><div><b>AWS CLI</b><small>S3 bucket &amp; cloud storage checks</small></div></div>
+          <div class="row"><span class="mono-badge">Nm</span><div><b>Nmap · Metasploit</b><small>Network enumeration &amp; exploitation</small></div></div>
+        </div>
+        <p class="note">Also: Bash, JavaScript and SQL, plus the basics of SQLmap, dirb, Ghidra and Go.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 Training ===== -->
+  <section class="sec" id="training" aria-labelledby="train-title" data-reveal>
+      <div class="sec-head">
+        <p class="kicker"><b>07</b>Training</p>
+        <div class="sec-title">
+          <div>
+            <h2 id="train-title">Training &amp; certs</h2>
+            <p class="lede">Self-taught since March 2025. Studying for Security+ now, with BSCP next.</p>
+          </div>
+        </div>
+      </div>
+    <div class="split even">
+      <div class="surface labs-card">
+        <div class="row-head"><span class="mono-badge">BS</span><div><b>Road to BSCP</b><small>Burp Suite Certified Practitioner · prep on PortSwigger Web Security Academy</small></div><span class="pill acc">NEXT</span></div>
+        <p class="mini labs-sub">Labs solved by topic</p>
+        <div class="bars labs" role="group" aria-label="PortSwigger lab progress by topic">
+          <div class="bar-row"><span>Path traversal</span><b>6/6</b><i style="--w:100%"></i></div>
+          <div class="bar-row"><span>SQL injection</span><b>16/18</b><i style="--w:89%"></i></div>
+          <div class="bar-row"><span>Cross-site scripting</span><b>17/30</b><i style="--w:57%"></i></div>
+          <div class="bar-row"><span>Authentication</span><b>5/14</b><i style="--w:36%"></i></div>
+          <div class="bar-row"><span>Business logic</span><b>4/12</b><i style="--w:33%"></i></div>
+          <div class="bar-row"><span>Server-side template injection</span><b>2/7</b><i style="--w:29%"></i></div>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="row surface focus"><span class="mono-badge">S+</span><div><b>CompTIA Security+</b><small>Security fundamentals · current focus</small></div><span class="end pill med">STUDYING</span></div>
+        <div class="row surface"><span class="mono-badge">BS</span><div><b>BSCP · PortSwigger</b><small>Web security practitioner exam · after Security+</small></div><span class="end pill acc">NEXT</span></div>
+        <div class="row surface"><span class="mono-badge">HTB</span><div><b>Hack The Box</b><small>Enumeration, privesc, web CTFs</small></div><span class="end pill ok">ONGOING</span></div>
+        <div class="row surface"><span class="mono-badge">IR</span><div><b>Independent research</b><small>Manual testing within authorized bug bounty and VDP scopes</small></div><span class="end pill ok">ONGOING</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 08 Feedback ===== -->
+  <section class="sec" id="feedback" aria-labelledby="quotes-title" data-reveal>
+      <div class="sec-head">
+        <p class="kicker"><b>08</b>Feedback</p>
+        <div class="sec-title">
+          <div>
+            <h2 id="quotes-title">What site owners said</h2>
+            <p class="lede">From vulnerability reports I&#39;ve sent.</p>
+          </div>
+        </div>
+      </div>
+    <div class="quotes">
+      <blockquote class="surface">
+        <p>Great reports, very detailed and specific. Helped me fix several critical issues! Highly recommend, thanks so much for the help.</p>
+        <footer><b>Aranesh</b><span>wow-petguide.com</span><a href="https://www.openbugbounty.org/researchers/GreasySweet/" rel="noopener">review on OpenBugBounty</a></footer>
+      </blockquote>
+      <blockquote class="surface">
+        <p>Thank you very much for the really helpful information and for helping to make the web a safer place.</p>
+        <footer><b>Björn Kautler</b><span>jEdit</span><a href="https://www.openbugbounty.org/researchers/GreasySweet/" rel="noopener">review on OpenBugBounty</a></footer>
+      </blockquote>
+      <blockquote class="surface">
+        <p>Excellent report. Vulnerability understood and fixed.</p>
+        <footer><b>Site owner</b><a href="https://5thdunstablescouts.org.uk/acknowledgements.php" rel="noopener">5th Dunstable Scouts</a></footer>
+      </blockquote>
+      <blockquote class="surface">
+        <p>Many thanks for noting the vulnerability in our website. Your initial report was enough for me to find and fix this issue, which is great.</p>
+        <footer><b>Site owner</b><span>name withheld</span></footer>
+      </blockquote>
+      <blockquote class="surface">
+        <p>Thank you for your detailed report regarding a reflected cross-site scripting (XSS) vulnerability affecting several subdomains.</p>
+        <footer><b>Security team</b><span>organization withheld</span></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===== 09 Contact ===== -->
+  <section class="sec cta" id="contact" aria-labelledby="contact-title" data-reveal>
+    <div class="clip" aria-hidden="true"><div class="aura"></div></div>
+    <p class="kicker center"><b>09</b>Contact</p>
+    <h2 id="contact-title">Hiring a <span>junior pentester?</span></h2>
+    <p class="lede">I&#39;m available now for junior pentest and AppSec roles, and private program invites. Send me a scope or a role and I&#39;ll get back to you.</p>
+    <div class="btns">
+      <a class="btn lg primary" href="mailto:greasysweetsec@gmail.com?subject=Let%27s%20talk"><svg class="i"><use href="#i-mail"/></svg>greasysweetsec@gmail.com</a>
+      <a class="btn lg" href="https://app.intigriti.com/profile/greasysweet" rel="noopener"><svg class="i"><use href="#i-shield"/></svg>Intigriti</a>
+      <a class="btn lg" href="https://hackerone.com/greasysweet?type=user" rel="noopener"><svg class="i"><use href="#i-target"/></svg>HackerOne</a>
+      <a class="btn lg" href="https://www.openbugbounty.org/researchers/GreasySweet/" rel="noopener"><svg class="i"><use href="#i-bug"/></svg>OpenBugBounty</a>
+      <a class="btn lg" href="https://github.com/GreasySweet" rel="noopener"><svg class="i"><use href="#i-github"/></svg>GitHub</a>
+    </div>
+    <p class="hint">psst: the terminal up top takes commands.</p>
+  </section>
+
+</main>
+
+  <footer class="site-foot">
+    <span>© 2026 <b>Greasy Sweet</b></span>
+    <span>1 first-party script · strict CSP · no cookies · anonymous visit counts</span>
+  </footer>
+</div>
+</div>
+<!-- ===== Résumé format picker (opened by site.js; links still work without JS) ===== -->
+<dialog class="cv-pick" id="cv" aria-labelledby="cv-title" aria-describedby="cv-desc">
+  <div class="cv-in">
+    <div class="cv-head">
+      <div>
+        <h2 id="cv-title">Download my résumé</h2>
+        <p id="cv-desc">One page. Pick a format.</p>
+      </div>
+      <button class="cv-x" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="cv-opts">
+      <a class="cv-opt surface" href="assets/Resume.pdf" download="Greasy-Sweet-Resume.pdf" autofocus><span class="mono-badge">PDF</span><span><b>PDF</b><small>Best for reading and printing</small></span><svg class="i"><use href="#i-download"/></svg></a>
+      <a class="cv-opt surface" href="assets/Resume.docx" download="Greasy-Sweet-Resume.docx"><span class="mono-badge">DOC</span><span><b>Word (.docx)</b><small>Best for job boards and ATS uploads</small></span><svg class="i"><use href="#i-download"/></svg></a>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>
